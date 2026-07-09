@@ -17,12 +17,34 @@ mongoose.connection.on("connected", () => {
     console.log(`Connected to MongoDB ${mongoose.connection.name}`);
 });
 
+const Fruit = require('./models/fruit')
+
 app.use(morgan("dev"));
 
-app.get("/", (req, res) => {
-    res.render("home.ejs");
-});
+
 
 app.listen(3000, () => {
     console.log('Listening on port 3000');
 });
+
+
+
+
+// CODE GAVEARD ====================================
+
+// app.get('/fruits', async (req,res) => {
+//     // Create a fruit object
+
+//     const fruitData = {}
+
+//     fruitData.name = 'Banana'
+//     fruitData.isReadyToEat = true
+    
+//     // Use a mangoose method to add it ti the DB
+
+//      let createdFruit = await Fruit.create (fruitData)
+
+//     // View the created fruit
+
+//     res.send(createdFruit)
+// })
