@@ -1,80 +1,88 @@
-const dotenv = require('dotenv').config() // making .env file available
-const express = require('express')
-const morgan = require('morgan')
-const mongoose = require('mongoose')
+const dns = require("node:dns");
 
-const app = express()
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
-// connect us to MongoDB using connection string in .env
-mongoose.connect(process.env.MONGODB_URI)
-mongoose.connection.on('connected', () => {
-    console.log(`Connected to MongoDB ${mongoose.connection.name} 🥭`)
-})
+const dotenv = require("dotenv").config(); // making .env file available
+const express = require("express");
+const morgan = require("morgan");
+const path = require("path");
+const mongoose = require("mongoose");
+const Fruit = require("./models/fruit.js")
 
-const Fruit = require('./models/fruit.js')
+const app = express();
 
-app.use(express.urlencoded({ extended: false }))
-app.use(morgan('dev'))
+// Connect to MongoDB using connection string in .env
+mongoose.connect(process.env.MONGODB_URI);
+mongoose.connection.on("connected", () => {
+    console.log(`Connected to MongoDB ${mongoose.connection.name}`);
+});
+
+app.use(express.static(path.join(__dirname, "public")))
+app.use(express.urlencoded({extended: false}));
+app.use(morgan("dev"));
 
 // HOME PAGE
-app.get('/', async (req, res) => {
-    res.render('home.ejs')
-})
+app.get("/", (req, res) => {
+    res.render("home.ejs");
+});
 
-// GET /fruits/new (displays form for creating fruit)
-app.get('/fruits/new', async (req, res) => {
-    res.render('new.ejs')
-})
+// GET /fruits/new (form for creating fruits)
+app.get("/fruits/new", async (req, res) => {
+    res.render("new.ejs")
+});
 
-// POST /fruits (creates fruit in database)
-app.post('/fruits', async (req, res) => {
-    // fruitData object should match Fruit model
-    // const fruitData = {}
-    // fruitData.name = req.body.name
-    // fruitData.isReadyToEat
+// POST /fruits (create fruit in database)
+app.post("/fruits", async (req, res) => {
+    const fruitData = {
+        name: req.body.name,
+    };
 
-    res.send(req.body.name)
-})
+    fruitData.isReadyToEat = req.body.isReadyToEat === "on" ? true : false;
 
+    let createdFruit = await Fruit.create(fruitData);
+
+    res.redirect("/")
+});
 
 app.listen(3000, () => {
-    console.log('Listening on port 3000')
-})
+    console.log('Listening on port 3000');
+});
 
 
-
-
-// CODE GRAVEYARD ===============================
+// CODE GRAVEYARD ============================================
 
 // CREATE ONE FRUIT
-    // // create a fruit object
-    // const fruitData = {}
-    // fruitData.name = 'Blueberry'
-    // fruitData.isReadyToEat = false
+    // Create the fruit object
+    // const fruitData = {
+    //     name: "Apple",
+    //     isReadyToEat: false,
+    // };
 
-    // // use a mongoose method to add it to the DB
-    // let createdFruit = await Fruit.create(fruitData)
+    // Use mongoose method to add it to the DB
+    // let createdFruit = await Fruit.create(fruitData);
 
 // FIND ALL FRUITS
-        // use a mongoose method to find all the Fruits
-    // let allFruits = await Fruit.find()
+    // Use mongoose method to find all Fruits
+    // let allFruits = await Fruit.find();
 
-// FIND ALL FRUITS WITH name OF Banana
-        // use a mongoose method to find all the bananas
-    // let allBananas = await Fruit.find({ name: 'Banana'})
+// FIND SPECIFIC FRUIT Ex. by name
+    // Use mongoose method to find Fruit with sepecific name
+    // let findApple = await Fruit.find({
+    //     name: "Apple"
+    // });
 
-// FIND ALL FRUITS WHERE isReadyToEat IS false
-        // use a mongoose method to find all fruits where isReadyToEat is false
-    // let notReady = await Fruit.find({ isReadyToEat: false})
+// FIND FRUITs THAT IS NOT READY
+    // Use mongoose method to find Fruit that isReadyToEat is false
+    // let notReady = await Fruit.find({
+    //     isReadyToEat: false
+    // });
 
-// FIND ONE FRUIT BY ITS ID AND UPDATE IT
-    // use a mongoose method to find and update the Fruit
-    // let updatedFruit = await Fruit.findByIdAndUpdate("6a4f6c5b26b63467c4db784b", {name: 'Plaintain'}, {new: true})
+// FIND FRUIT Ex. by name and update it
+    // Use mongoose method to find Fruit nit ready to eat
+    // let updatedFruit = await Fruit.findOneAndUpdate({name:"Apple"}, {name: "Pineapple"}, {new: true});
 
-// FIND BY ID AND DELETE THE FRUIT
-    // use a mongoose method to find and delete the Fruit
-    // let deletedFruit = await Fruit.findByIdAndDelete("6a4f6c5b26b63467c4db784b")
+// SAME AS ABOVE BUT BY ID
+    // let updatedFruit = await Fruit.findByIdAndUpdate("6a4f6b64980d3428ff714f44", {name: "BananaUpdated"}, {new: true});
 
-// FIND A FRUIT BY IT'S ID
-        // use a mongoose method to find a single Fruit by it's ID
-    // let foundFruit = await Fruit.findById("6a4f6c5b26b63467c4db784b")
+// FIND BY ID AND DELETE FRUIT
+    // let deletedFruit = await Fruit.findByIdAndDelete("6a4f6b64980d3428ff714f44");

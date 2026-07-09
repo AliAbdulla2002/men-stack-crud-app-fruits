@@ -1,21 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create a Fruit</title>
-</head>
-<body>
-    <h1>Create a New Fruit</h1>
+<%- include("../partials/nav") %>
+<h1>Create a New Fruit</h1>
+<form action="/fruits" method="POST">
+  <label for="name">Name:</label>
+  <input type="text" id="name" name="name">
 
-    <form action="/fruits" method="POST">
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" />
-
-        <label for="isReadyToEat">Ready to Eat?</label>
-        <input type="checkbox" id="isReadyToEat" name="isReadyToEat"/>
-
-        <button type="submit">Add Fruit</button>
-    </form>
+  <label for="isReadyToEat">Ready to Eat?</label>
+  <input type="checkbox" id="isReadyToEat" name="isReadyToEat">
+  <br />
+  <button type="submit">Add Fruit</button>
+</form>
 </body>
+
 </html>
