@@ -26,9 +26,21 @@ app.get("/", (req, res) => {
     res.render("home.ejs");
 });
 
+// Get all fruits
+
+app.get('/fruits' , async(req,res) => {
+    let allFruits = await Fruit.find();
+    console.log(allFruits)
+    res.render("index.ejs" , {allFruits: allFruits})
+    
+})
+
+
 // GET /fruits/new (form for creating fruits)
 app.get("/fruits/new", async (req, res) => {
-    res.render("new.ejs")
+    res.render("new.ejs", {
+
+    })
 });
 
 // POST /fruits (create fruit in database)
@@ -41,11 +53,18 @@ app.post("/fruits", async (req, res) => {
 
     let createdFruit = await Fruit.create(fruitData);
 
-    res.redirect("/")
+    res.redirect("/fruits")
 });
 
+
+app.get("/fruits/:fruitId", async (req, res) => {
+  let foundFruit = await Fruit.findById(req.params.fruitId);
+  res.render("show.ejs", { fruit: foundFruit });
+});
+
+
 app.listen(3000, () => {
-    console.log('Listening on port 3000');
+    console.log('Listening on port 3000 💛💛💛💛');
 });
 
 

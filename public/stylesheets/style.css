@@ -175,14 +175,14 @@ button:active {
 
 /* index page */
 
-ul {
+/* ul {
   display: flex;
   flex-wrap: wrap;
 }
 
 li {
   list-style: none;
-}
+} */
 
 .fruit-cards {
   display: flex;

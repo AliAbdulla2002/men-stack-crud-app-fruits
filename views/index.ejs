@@ -1,0 +1,24 @@
+<%- include('../partials/nav') %>
+
+
+    <h2>All Fruits</h2>
+
+    <ul>
+        <% allFruits.forEach((item)=> { %>
+
+            <a href="/fruits/<%=item._id %>">
+
+            <li> <p><%= item.name %></p></li>
+            <li> <p><%= item._id %></p></li>
+
+            </a>
+
+            <% }) %>
+
+    </ul>
+
+
+
+    </body>
+
+    </html>
