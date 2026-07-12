@@ -4,6 +4,7 @@ dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 const dotenv = require("dotenv").config(); // making .env file available
 const express = require("express");
+const methodOverride = require("method-override");
 const morgan = require("morgan");
 const path = require("path");
 const mongoose = require("mongoose");
@@ -19,6 +20,7 @@ mongoose.connection.on("connected", () => {
 
 app.use(express.static(path.join(__dirname, "public")))
 app.use(express.urlencoded({extended: false}));
+app.use(methodOverride("_method")); // new
 app.use(morgan("dev"));
 
 // HOME PAGE
@@ -61,6 +63,12 @@ app.get("/fruits/:fruitId", async (req, res) => {
   let foundFruit = await Fruit.findById(req.params.fruitId);
   res.render("show.ejs", { fruit: foundFruit });
 });
+
+app.delete("/fruits/:fruitId", async (req, res) => {
+  await Fruit.findByIdAndDelete(req.params.fruitId);
+  res.redirect("/fruits");
+});
+
 
 
 app.listen(3000, () => {
