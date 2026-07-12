@@ -59,42 +59,51 @@ app.post("/fruits", async (req, res) => {
 });
 
 
-app.get("/fruits/:fruitId", async (req, res) => {
-  let foundFruit = await Fruit.findById(req.params.fruitId);
-  res.render("show.ejs", { fruit: foundFruit });
-});
 
-app.delete("/fruits/:fruitId", async (req, res) => {
-  await Fruit.findByIdAndDelete(req.params.fruitId);
-  res.redirect("/fruits");
-});
-
-// GET localhost:3000/fruits/:fruitId/edit
-app.get("/fruits/:fruitId/edit", async (req, res) => {
-  const foundFruit = await Fruit.findById(req.params.fruitId);
-  res.render("edit.ejs", {
-    fruit: foundFruit,
-  });
-});
+// GET show route /fruits/:fruitId
+app.get('/fruits/:fruitId', async (req, res) => {
+    let foundFruit = await Fruit.findById(req.params.fruitId)
+    console.log(foundFruit)
+    res.render('show.ejs', {
+        foundFruit: foundFruit
+    })
+})  
 
 
-// server.js
 
-app.put("/fruits/:fruitId", async (req, res) => {
-  if (req.body.isReadyToEat === "on") {
-    req.body.isReadyToEat = true;
-  } else {
-    req.body.isReadyToEat = false;
-  }
-  
-  // Update the fruit in the database
-  await Fruit.findByIdAndUpdate(req.params.fruitId, req.body);
-
-  // Redirect to the fruit's show page to see the updates
-  res.redirect(`/fruits/${req.params.fruitId}`);
-});
+app.delete('/fruits/:fruitId', async (req, res) =>{
+    await Fruit.findByIdAndDelete(req.params.fruitId)
+    res.redirect('/fruits')
+})
 
 
+
+
+// GET the edit form /fruits/:fruitId/edit
+app.get('/fruits/:fruitId/edit', async (req, res) => {
+    let foundFruit = await Fruit.findById(req.params.fruitId)
+    console.log(foundFruit)
+    res.render('edit.ejs', {
+        foundFruit: foundFruit
+    })
+})
+
+
+// PUT - actually updates the fruit in the database
+app.put('/fruits/:fruitId', async (req, res) => {
+    const fruitData = {}
+    fruitData.name = req.body.name
+
+    if (req.body.isReadyToEat === 'on') {
+        fruitData.isReadyToEat = true
+    } else {
+        fruitData.isReadyToEat = false
+    }
+
+    let updatedFruit = await Fruit.findByIdAndUpdate(req.params.fruitId, fruitData, {new: true})
+
+    res.redirect(`/fruits/${req.params.fruitId}`)
+})
 
 
 
@@ -103,40 +112,37 @@ app.listen(3000, () => {
 });
 
 
-// CODE GRAVEYARD ============================================
+// CODE GRAVEYARD ===============================
 
 // CREATE ONE FRUIT
-    // Create the fruit object
-    // const fruitData = {
-    //     name: "Apple",
-    //     isReadyToEat: false,
-    // };
+    // // create a fruit object
+    // const fruitData = {}
+    // fruitData.name = 'Blueberry'
+    // fruitData.isReadyToEat = false
 
-    // Use mongoose method to add it to the DB
-    // let createdFruit = await Fruit.create(fruitData);
+    // // use a mongoose method to add it to the DB
+    // let createdFruit = await Fruit.create(fruitData)
 
 // FIND ALL FRUITS
-    // Use mongoose method to find all Fruits
-    // let allFruits = await Fruit.find();
+        // use a mongoose method to find all the Fruits
+    // let allFruits = await Fruit.find()
 
-// FIND SPECIFIC FRUIT Ex. by name
-    // Use mongoose method to find Fruit with sepecific name
-    // let findApple = await Fruit.find({
-    //     name: "Apple"
-    // });
+// FIND ALL FRUITS WITH name OF Banana
+        // use a mongoose method to find all the bananas
+    // let allBananas = await Fruit.find({ name: 'Banana'})
 
-// FIND FRUITs THAT IS NOT READY
-    // Use mongoose method to find Fruit that isReadyToEat is false
-    // let notReady = await Fruit.find({
-    //     isReadyToEat: false
-    // });
+// FIND ALL FRUITS WHERE isReadyToEat IS false
+        // use a mongoose method to find all fruits where isReadyToEat is false
+    // let notReady = await Fruit.find({ isReadyToEat: false})
 
-// FIND FRUIT Ex. by name and update it
-    // Use mongoose method to find Fruit nit ready to eat
-    // let updatedFruit = await Fruit.findOneAndUpdate({name:"Apple"}, {name: "Pineapple"}, {new: true});
+// FIND ONE FRUIT BY ITS ID AND UPDATE IT
+    // use a mongoose method to find and update the Fruit
+    // let updatedFruit = await Fruit.findByIdAndUpdate("6a4f6c5b26b63467c4db784b", {name: 'Plaintain'}, {new: true})
 
-// SAME AS ABOVE BUT BY ID
-    // let updatedFruit = await Fruit.findByIdAndUpdate("6a4f6b64980d3428ff714f44", {name: "BananaUpdated"}, {new: true});
+// FIND BY ID AND DELETE THE FRUIT
+    // use a mongoose method to find and delete the Fruit
+    // let deletedFruit = await Fruit.findByIdAndDelete("6a4f6c5b26b63467c4db784b")
 
-// FIND BY ID AND DELETE FRUIT
-    // let deletedFruit = await Fruit.findByIdAndDelete("6a4f6b64980d3428ff714f44");
+// FIND A FRUIT BY IT'S ID
+        // use a mongoose method to find a single Fruit by it's ID
+    // let foundFruit = await Fruit.findById("6a4f6c5b26b63467c4db784b")
