@@ -69,6 +69,16 @@ app.delete("/fruits/:fruitId", async (req, res) => {
   res.redirect("/fruits");
 });
 
+// GET localhost:3000/fruits/:fruitId/edit
+app.get("/fruits/:fruitId/edit", async (req, res) => {
+  const foundFruit = await Fruit.findById(req.params.fruitId);
+  res.render("edit.ejs", {
+    fruit: foundFruit,
+  });
+});
+
+
+
 
 
 app.listen(3000, () => {
